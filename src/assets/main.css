@@ -127,6 +127,7 @@ body {
   .app-header .hint { white-space: normal; word-break: break-word; }
 
   .app-layout { flex-direction: column; gap: 8px; }
+  .app-main { width: 100%; }
 
   /* Collapse sidebar into a horizontal pill-row */
   .sidebar {
