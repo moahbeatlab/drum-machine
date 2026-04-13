@@ -87,12 +87,20 @@ function runScheduler() {
   schedulerTimer = setTimeout(runScheduler, LOOKAHEAD_MS)
 }
 
-export function startPlayback() {
-  unlockAudio() // ensure iOS context is unlocked on the PLAY gesture itself
+export async function startPlayback() {
   const ctx = getAudioCtx()
-  if (ctx.state === 'suspended') ctx.resume()
+  // iOS Safari requires resume() to resolve before scheduling any audio.
+  // Play a silent buffer in the same gesture to fully unlock the context.
+  if (ctx.state !== 'running') {
+    const buf = ctx.createBuffer(1, 1, ctx.sampleRate)
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+    src.connect(ctx.destination)
+    src.start(0)
+    await ctx.resume()
+  }
   currentBeatStep = 0
-  nextNoteTime    = ctx.currentTime + 0.05
+  nextNoteTime    = ctx.currentTime + 0.1  // slightly more slack after resume
   activeSwing     = _store.swing
   pendingSwing    = null
   _store.playing  = true
