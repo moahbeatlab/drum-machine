@@ -182,7 +182,9 @@ input[type=range]::-webkit-slider-thumb {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .grid-header {
@@ -437,9 +439,14 @@ input[type=range]::-webkit-slider-thumb {
 .status span { color: var(--accent); }
 
 @media (max-width: 700px) {
-  .grid-header, .track-row { grid-template-columns: 80px repeat(16, 1fr) 50px 38px 70px; }
+  /* Fixed-width columns so cells stay tap-friendly; grid scrolls horizontally */
+  .grid-header, .track-row { grid-template-columns: 80px repeat(16, 32px) 0px 36px 60px; min-width: max-content; }
   .track-name { font-size: 9px; padding: 0 4px; }
-  .step-cell { height: 36px; }
+  .step-cell { height: 48px; }
+  /* Hide volume slider — too cramped; use ENV panel instead */
+  .track-vol { display: none; }
+  /* Compact ENV button */
+  .track-env-btn { font-size: 9px; padding: 0 4px; letter-spacing: 0; }
 }
 
 /* Modal */

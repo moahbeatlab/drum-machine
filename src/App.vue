@@ -43,6 +43,7 @@ import { ref, onMounted, provide } from 'vue'
 import { useSequencerStore } from './stores/sequencer.js'
 import { getSharedPattern } from './lib/urlShare.js'
 import { startPlayback, stopPlayback } from './lib/scheduler.js'
+import { unlockAudio } from './lib/audio.js'
 import TransportBar   from './components/TransportBar.vue'
 import LibraryPanel   from './components/LibraryPanel.vue'
 import SequencerGrid  from './components/SequencerGrid.vue'
@@ -83,6 +84,11 @@ onMounted(() => {
   } else {
     store.loadPreset('blueprint')
   }
+
+  // Unlock Web Audio on first gesture (required on iOS)
+  function unlockOnce() { unlockAudio() }
+  document.addEventListener('touchstart', unlockOnce, { once: true })
+  document.addEventListener('click',      unlockOnce, { once: true })
 
   // Space = play/stop
   document.addEventListener('keydown', e => {

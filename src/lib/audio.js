@@ -19,6 +19,12 @@ export function setMasterVolume(v) {
   if (masterGain) masterGain.gain.value = v
 }
 
+// Call on first user gesture to unblock iOS Web Audio
+export function unlockAudio() {
+  const ctx = getAudioCtx()
+  if (ctx.state === 'suspended') ctx.resume()
+}
+
 export function makeEqChain(ctx, eq) {
   const hp = ctx.createBiquadFilter()
   hp.type = 'highpass'
