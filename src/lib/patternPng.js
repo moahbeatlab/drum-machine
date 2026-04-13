@@ -48,12 +48,12 @@ export function renderPatternCanvas(store) {
   ctx.font = 'bold 11px "SF Mono", "Fira Code", monospace'
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
-  ctx.fillText('BEAT LAB', PAD + 10, PAD + HEADER_H / 2)
+  ctx.fillText(store.patternName.toUpperCase(), PAD + 10, PAD + HEADER_H / 2)
 
   // Header: BPM + swing info
   ctx.fillStyle = TEXT
   ctx.font = '11px "SF Mono", "Fira Code", monospace'
-  const bpmX = PAD + 10 + ctx.measureText('BEAT LAB').width + 14
+  const bpmX = PAD + 10 + ctx.measureText(store.patternName.toUpperCase()).width + 14
   ctx.fillText(`${store.bpm} BPM`, bpmX, PAD + HEADER_H / 2)
 
   ctx.fillStyle = TEXT_DIM
@@ -153,7 +153,7 @@ export function downloadPatternPng(store) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `beatlab-${store.bpm}bpm.png`
+    a.download = `${store.patternName.toLowerCase().replace(/\s+/g, '-')}-${store.bpm}bpm.png`
     a.click()
     URL.revokeObjectURL(url)
   }, 'image/png')
@@ -212,11 +212,11 @@ export function renderPatternCanvasVertical(store) {
   ctx.font = 'bold 14px "SF Mono", "Fira Code", monospace'
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
-  ctx.fillText('BEAT LAB', PAD + 10, PAD + HEADER_H * 0.28)
+  ctx.fillText(store.patternName.toUpperCase(), PAD + 10, PAD + HEADER_H * 0.28)
 
   ctx.fillStyle = TEXT
   ctx.font = 'bold 12px "SF Mono", "Fira Code", monospace'
-  const bpmXv = PAD + 10 + ctx.measureText('BEAT LAB').width + 14
+  const bpmXv = PAD + 10 + ctx.measureText(store.patternName.toUpperCase()).width + 14
   ctx.fillText(`${store.bpm} BPM`, bpmXv, PAD + HEADER_H * 0.28)
 
   ctx.fillStyle = TEXT_DIM
@@ -326,7 +326,7 @@ export function downloadPatternPngVertical(store) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `beatlab-${store.bpm}bpm-vertical.png`
+    a.download = `${store.patternName.toLowerCase().replace(/\s+/g, '-')}-${store.bpm}bpm-vertical.png`
     a.click()
     URL.revokeObjectURL(url)
   }, 'image/png')

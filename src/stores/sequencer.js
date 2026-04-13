@@ -27,19 +27,21 @@ function makeTrack(def) {
 }
 
 export const useSequencerStore = defineStore('sequencer', () => {
-  const bpm        = ref(127)
-  const swing      = ref(40)
-  const totalSteps = ref(16)
-  const playing    = ref(false)
+  const bpm         = ref(127)
+  const swing       = ref(40)
+  const totalSteps  = ref(16)
+  const playing     = ref(false)
   const currentStep = ref(-1)
-  const tracks     = reactive(TRACK_DEFS.map(makeTrack))
-  const toast      = ref('')
-  const toastTimer = ref(null)
+  const tracks      = reactive(TRACK_DEFS.map(makeTrack))
+  const toast       = ref('')
+  const toastTimer  = ref(null)
+  const patternName = ref('Untitled')
 
   // ── Preset loading ──────────────────────────────
   function loadPreset(name) {
     const p = PRESETS[name]
     if (!p) return
+    patternName.value = name.charAt(0).toUpperCase() + name.slice(1)
     bpm.value   = p.bpm
     swing.value = p.swing
     const envs  = PRESET_ENVELOPES[name] || null
@@ -138,6 +140,7 @@ export const useSequencerStore = defineStore('sequencer', () => {
   }
 
   function applyPattern(slot) {
+    patternName.value = slot.name || 'Untitled'
     bpm.value   = slot.bpm
     swing.value = slot.swing
 
@@ -173,6 +176,7 @@ export const useSequencerStore = defineStore('sequencer', () => {
   function saveToLibrary() {
     const slots = libraryLoad()
     const name  = `Pattern ${slots.length + 1}`
+    patternName.value = name
     slots.push(captureCurrentPattern(name))
     librarySave(slots)
     return slots
@@ -249,7 +253,7 @@ export const useSequencerStore = defineStore('sequencer', () => {
 
   return {
     bpm, swing, totalSteps, playing, currentStep,
-    tracks, toast,
+    tracks, toast, patternName,
     loadPreset,
     setTotalSteps,
     randomize,
