@@ -15,8 +15,8 @@
         <span class="sidebar-chevron">{{ openCat === cat.key ? '▾' : '▸' }}</span>
       </button>
 
-      <!-- Preset items -->
-      <template v-if="openCat === cat.key">
+      <!-- Preset items (always visible on mobile, collapsed by category on desktop) -->
+      <template v-if="openCat === cat.key || isMobile">
         <button
           v-for="p in cat.presets" :key="p.key"
           class="sidebar-preset"
@@ -32,10 +32,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useSequencerStore } from '../stores/sequencer.js'
 
 const store       = useSequencerStore()
+const isMobile    = ref(window.innerWidth <= 760)
 const openCat     = ref('house')
 const activePreset = ref('blueprint')
 const saveLabel   = ref('+ My Library')
@@ -73,6 +74,10 @@ const categories = [
     ],
   },
 ]
+
+function onResize() { isMobile.value = window.innerWidth <= 760 }
+onMounted(() => window.addEventListener('resize', onResize))
+onUnmounted(() => window.removeEventListener('resize', onResize))
 
 function toggleCat(key) {
   openCat.value = openCat.value === key ? null : key

@@ -3,14 +3,14 @@
     <div class="transport-group">
       <span class="transport-label">BPM</span>
       <input type="range" min="90" max="160" :value="store.bpm"
-        @input="store.bpm = +$event.target.value" style="width:80px">
+        @input="store.bpm = +$event.target.value" class="transport-range">
       <span class="transport-value">{{ store.bpm }}</span>
     </div>
 
     <div class="transport-group">
       <span class="transport-label">Swing</span>
       <input type="range" min="0" max="100" :value="store.swing"
-        @input="onSwingInput(+$event.target.value)" style="width:80px">
+        @input="onSwingInput(+$event.target.value)" class="transport-range">
       <span class="transport-value">{{ store.swing }}%</span>
       <span class="transport-label">{{ swingMs }}MS DELAY</span>
     </div>
@@ -18,11 +18,11 @@
     <div class="transport-group">
       <span class="transport-label">Volume</span>
       <input type="range" min="0" max="1" step="0.01" :value="volume"
-        @input="onVolume(+$event.target.value)" style="width:80px">
+        @input="onVolume(+$event.target.value)" class="transport-range">
       <span class="transport-value">{{ Math.round(volume * 100) }}%</span>
     </div>
 
-    <div class="transport-group">
+    <div class="transport-group transport-group-steps">
       <span class="transport-label">Steps</span>
       <select :value="store.totalSteps" @change="store.setTotalSteps(+$event.target.value)"
         style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:4px;font-family:inherit;font-size:12px;cursor:pointer">
@@ -31,19 +31,21 @@
       </select>
     </div>
 
-    <button class="btn btn-play" :class="{ active: store.playing }" @click="togglePlay">
-      {{ store.playing ? '■ STOP' : '▶ PLAY' }}
-    </button>
-    <button class="btn" @click="clearAll">CLEAR</button>
-    <button class="btn" @click="store.randomize()">RANDOMIZE</button>
-    <button class="btn" @click="tapTempo">TAP TEMPO</button>
-    <button class="btn" @click="openSP404()">SP-404 SHEET</button>
-    <button class="btn" @click="share">{{ shareLabel }}</button>
-    <button class="btn" :class="{ 'btn-rec': recording }" :disabled="recording" @click="doExport">
-      {{ recording ? '● REC' : 'EXPORT' }}
-    </button>
-    <button class="btn" @click="openPng()">PNG</button>
-    <button class="btn" @click="openHelp()">HELP</button>
+    <div class="transport-buttons">
+      <button class="btn btn-play" :class="{ active: store.playing }" @click="togglePlay">
+        {{ store.playing ? '■ STOP' : '▶ PLAY' }}
+      </button>
+      <button class="btn" @click="clearAll">CLEAR</button>
+      <button class="btn" @click="store.randomize()">RANDOMIZE</button>
+      <button class="btn" @click="tapTempo">TAP TEMPO</button>
+      <button class="btn" @click="openSP404()">SP-404 SHEET</button>
+      <button class="btn" @click="share">{{ shareLabel }}</button>
+      <button class="btn" :class="{ 'btn-rec': recording }" :disabled="recording" @click="doExport">
+        {{ recording ? '● REC' : 'EXPORT' }}
+      </button>
+      <button class="btn" @click="openPng()">PNG</button>
+      <button class="btn" @click="openHelp()">HELP</button>
+    </div>
   </div>
 </template>
 

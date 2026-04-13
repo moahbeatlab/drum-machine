@@ -48,6 +48,8 @@ body {
   text-align: center;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 16px 20px;
+  width: 100%;
+  overflow: hidden;
 }
 
 /* Two-column layout: sidebar + main content */
@@ -57,6 +59,8 @@ body {
   gap: 16px;
   width: 100%;
   max-width: 1080px;
+  /* Prevent the layout itself from exceeding viewport width on mobile */
+  min-width: 0;
 }
 
 /* Left sidebar */
@@ -113,8 +117,53 @@ body {
 }
 
 @media (max-width: 760px) {
-  .app-layout { flex-direction: column; }
-  .sidebar { width: 100%; position: static; }
+  body { align-items: stretch; padding: 12px 8px; }
+
+  /* Theme toggle — keep fixed, but smaller and out of the way */
+  .theme-toggle { top: 8px; right: 8px; }
+
+  /* Header — left-align, leave space for LIGHT button */
+  .app-header { text-align: left; padding-right: 60px; }
+  .app-header .hint { white-space: normal; word-break: break-word; }
+
+  .app-layout { flex-direction: column; gap: 8px; }
+
+  /* Collapse sidebar into a horizontal pill-row */
+  .sidebar {
+    width: 100%;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding-top: 0;
+    margin-top: 32px; /* clear the fixed LIGHT button */
+  }
+  /* Hide category accordion headers */
+  .sidebar-cat { display: none; }
+  /* Show all presets as small pills */
+  .sidebar-preset {
+    display: inline-block;
+    width: auto;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--text-dim);
+  }
+  .sidebar-preset:hover { color: var(--text); }
+  .sidebar-preset.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .sidebar-divider { display: none; }
+  .sidebar-save-btn {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 10px;
+    color: var(--accent);
+  }
 }
 
 h1 {
@@ -171,8 +220,11 @@ input[type=range]::-webkit-slider-thumb {
   flex-wrap: wrap;
   justify-content: center;
   width: 100%;
+  min-width: 0;
 }
 .transport-group { display: flex; align-items: center; gap: 8px; }
+.transport-range { width: 80px; }
+.transport-buttons { display: contents; } /* on desktop: buttons participate in transport flex as if unwrapped */
 .transport-label { color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; font-size: 10px; }
 .transport-value { color: var(--accent); font-size: 18px; font-weight: 700; min-width: 48px; text-align: center; }
 
@@ -410,8 +462,8 @@ input[type=range]::-webkit-slider-thumb {
 
 /* Theme toggle */
 .theme-toggle {
-  position: fixed; top: 24px;
-  right: max(16px, calc(50% - 540px + 16px));
+  position: fixed; top: 12px;
+  right: max(8px, calc(50% - 540px + 16px));
   background: var(--surface2); border: 1px solid var(--border);
   color: var(--text-dim); font-size: 10px; font-family: inherit;
   font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
@@ -433,20 +485,51 @@ input[type=range]::-webkit-slider-thumb {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.hint { font-size: 10px; color: var(--text-dim); text-align: center; }
+.hint { font-size: 10px; color: var(--text-dim); text-align: center; word-break: break-word; }
 
 .status { font-size: 10px; color: var(--text-dim); letter-spacing: 0.08em; }
 .status span { color: var(--accent); }
 
 @media (max-width: 700px) {
-  /* Fixed-width columns so cells stay tap-friendly; grid scrolls horizontally */
-  .grid-header, .track-row { grid-template-columns: 80px repeat(16, 32px) 0px 36px 60px; min-width: max-content; }
+  /* ── Transport ── */
+  /* Stack slider groups vertically */
+  .transport { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 12px; }
+  /* Each slider group: flex row, label fixed, slider grows, value fixed */
+  .transport-group { flex-wrap: nowrap; max-width: 100%; min-width: 0; overflow: hidden; }
+  .transport-group > .transport-label:first-child { width: 52px; flex-shrink: 0; }
+  .transport-range { flex: 1 1 0 !important; width: 0 !important; min-width: 0 !important; }
+  .transport-group > .transport-value { width: 44px; flex-shrink: 0; font-size: 13px; text-align: right; min-width: 0; }
+  /* Hide trailing label (e.g. "38MS DELAY") */
+  .transport-group > *:nth-child(n+4) { display: none !important; }
+  /* STEPS group: auto width */
+  .transport-group-steps { width: auto; align-self: flex-start; }
+  /* Buttons: re-wrap in a flex row */
+  .transport-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  /* Compact buttons */
+  .btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.04em; }
+
+  /* ── Library ── */
+  /* Stack label above grid instead of side-by-side */
+  .library { grid-template-columns: 1fr; gap: 6px; }
+  .library-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* ── Sequencer grid — fixed column widths, scrolls horizontally ── */
+  .grid-header, .track-row {
+    grid-template-columns: 80px repeat(16, 32px) 0px 36px 56px;
+    min-width: max-content;
+  }
   .track-name { font-size: 9px; padding: 0 4px; }
   .step-cell { height: 48px; }
-  /* Hide volume slider — too cramped; use ENV panel instead */
+  /* Hide volume slider — too cramped on mobile */
   .track-vol { display: none; }
   /* Compact ENV button */
   .track-env-btn { font-size: 9px; padding: 0 4px; letter-spacing: 0; }
+  /* Compact swing button */
+  .track-swing-btn { padding: 0 4px; }
 }
 
 /* Modal */
