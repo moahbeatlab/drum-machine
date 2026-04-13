@@ -4,6 +4,19 @@ All notable changes to Beat Lab are documented here.
 
 ---
 
+## v0.5.1 — 2026-04-13
+
+### Added
+- **Mobile layout**: grid is horizontally scrollable with 32px tap-friendly step cells; transport stacks vertically on small screens; sidebar shows presets as pills on mobile
+- **PNG export — compact layout**: removed footer banner, outer border, and excess padding from both horizontal and vertical exports; tighter grid dimensions
+- **PNG export — pattern name**: header now shows the active pattern name instead of "Beat Lab"; download filename also reflects the pattern name
+
+### Fixed
+- iOS Safari / Chrome: audio now unlocks correctly on first tap — silent buffer trick + `await ctx.resume()` inside the play gesture
+- Transport sliders had inline `style="width"` overriding CSS; fixed so responsive width rules apply correctly
+
+---
+
 ## v0.5.0 — 2026-04-02
 
 ### Added
