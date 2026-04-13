@@ -3,12 +3,12 @@
 // ─────────────────────────────────────────────
 
 export function renderPatternCanvas(store) {
-  const TRACK_W  = 110
-  const CELL_W   = 36
-  const ROW_H    = 44
-  const HEADER_H = 52
-  const NUM_H    = 18
-  const PAD      = 20
+  const TRACK_W  = 90
+  const CELL_W   = 28
+  const ROW_H    = 32
+  const HEADER_H = 40
+  const NUM_H    = 14
+  const PAD      = 0
   const steps    = store.totalSteps
   const tracks   = store.tracks
 
@@ -16,9 +16,8 @@ export function renderPatternCanvas(store) {
   const stepMs  = (60 / store.bpm / 4) * 1000
   const swingMs = Math.round((store.swing / 100) * 0.5 * stepMs)
 
-  const FOOTER_H = 28
   const W = PAD + TRACK_W + steps * CELL_W + PAD
-  const H = PAD + HEADER_H + NUM_H + tracks.length * ROW_H + FOOTER_H + PAD
+  const H = PAD + HEADER_H + NUM_H + tracks.length * ROW_H + PAD
 
   const canvas = document.createElement('canvas')
   canvas.width  = W * 2  // @2x retina
@@ -46,20 +45,20 @@ export function renderPatternCanvas(store) {
 
   // Header: title
   ctx.fillStyle = ACCENT
-  ctx.font = 'bold 13px "SF Mono", "Fira Code", monospace'
+  ctx.font = 'bold 11px "SF Mono", "Fira Code", monospace'
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
-  ctx.fillText('BEAT LAB', PAD + 14, PAD + HEADER_H / 2)
+  ctx.fillText('BEAT LAB', PAD + 10, PAD + HEADER_H / 2)
 
   // Header: BPM + swing info
   ctx.fillStyle = TEXT
-  ctx.font = '12px "SF Mono", "Fira Code", monospace'
-  const bpmX = PAD + 14 + ctx.measureText('BEAT LAB').width + 18
+  ctx.font = '11px "SF Mono", "Fira Code", monospace'
+  const bpmX = PAD + 10 + ctx.measureText('BEAT LAB').width + 14
   ctx.fillText(`${store.bpm} BPM`, bpmX, PAD + HEADER_H / 2)
 
   ctx.fillStyle = TEXT_DIM
-  ctx.font = '11px "SF Mono", "Fira Code", monospace'
-  const swingX = bpmX + ctx.measureText(`${store.bpm} BPM`).width + 18
+  ctx.font = '10px "SF Mono", "Fira Code", monospace'
+  const swingX = bpmX + ctx.measureText(`${store.bpm} BPM`).width + 14
   ctx.fillText(`${store.swing}% swing  (${swingMs}ms off-beat)`, swingX, PAD + HEADER_H / 2)
 
   // Separator under header
@@ -129,7 +128,7 @@ export function renderPatternCanvas(store) {
       // Active dot
       const step = track.steps[si]
       if (step && step.active) {
-        const size  = 10 + step.vel * 18
+        const size  = 6 + step.vel * 14
         const alpha = 0.5 + step.vel * 0.5
         ctx.globalAlpha = alpha
         ctx.fillStyle = track.color
@@ -144,21 +143,6 @@ export function renderPatternCanvas(store) {
     ctx.fillStyle = BORDER
     ctx.fillRect(PAD, y + ROW_H - 1, W - PAD * 2, 1)
   })
-
-  // Footer banner
-  const footerY = PAD + HEADER_H + 1 + NUM_H + tracks.length * ROW_H
-  ctx.fillStyle = ACCENT
-  ctx.fillRect(PAD, footerY, W - PAD * 2, FOOTER_H)
-  ctx.fillStyle = '#ffffff'
-  ctx.font = '11px "SF Mono", "Fira Code", monospace'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText('moahbeatlab.github.io/beat-lab', W / 2, footerY + FOOTER_H / 2)
-
-  // Outer border
-  ctx.strokeStyle = BORDER
-  ctx.lineWidth = 1
-  ctx.strokeRect(PAD + 0.5, PAD + 0.5, W - PAD * 2 - 1, H - PAD * 2 - 1)
 
   return canvas
 }
@@ -184,19 +168,18 @@ export function renderPatternCanvasVertical(store) {
   const steps   = store.totalSteps
   const tracks  = store.tracks
 
-  const PAD      = 24
-  const HEADER_H = 90   // taller for big title
-  const FOOTER_H = 52
-  const NAME_H   = 32   // track name row at top of grid
-  const STEP_W   = 28   // width of step label column
-  const CELL_H   = 44   // height of each step row
-  const COL_W    = Math.max(44, Math.floor((540 - STEP_W) / tracks.length)) // auto-fit columns
+  const PAD      = 0
+  const HEADER_H = 52
+  const NAME_H   = 28   // track name row at top of grid
+  const STEP_W   = 24   // width of step label column
+  const CELL_H   = 36   // height of each step row
+  const COL_W    = Math.max(36, Math.floor((480 - STEP_W) / tracks.length)) // auto-fit columns
 
   const GRID_W = STEP_W + tracks.length * COL_W
   const GRID_H = NAME_H + steps * CELL_H
 
   const W = PAD + GRID_W + PAD
-  const H = PAD + HEADER_H + GRID_H + FOOTER_H + PAD
+  const H = PAD + HEADER_H + GRID_H + PAD
 
   const canvas = document.createElement('canvas')
   canvas.width  = W * 2
@@ -226,18 +209,19 @@ export function renderPatternCanvasVertical(store) {
   ctx.fillRect(PAD, PAD, GRID_W, HEADER_H)
 
   ctx.fillStyle = ACCENT
-  ctx.font = 'bold 22px "SF Mono", "Fira Code", monospace'
+  ctx.font = 'bold 14px "SF Mono", "Fira Code", monospace'
   ctx.textAlign = 'left'
-  ctx.textBaseline = 'top'
-  ctx.fillText('BEAT LAB', PAD + 14, PAD + 14)
+  ctx.textBaseline = 'middle'
+  ctx.fillText('BEAT LAB', PAD + 10, PAD + HEADER_H * 0.28)
 
   ctx.fillStyle = TEXT
-  ctx.font = 'bold 16px "SF Mono", "Fira Code", monospace'
-  ctx.fillText(`${store.bpm} BPM`, PAD + 14, PAD + 44)
+  ctx.font = 'bold 12px "SF Mono", "Fira Code", monospace'
+  const bpmXv = PAD + 10 + ctx.measureText('BEAT LAB').width + 14
+  ctx.fillText(`${store.bpm} BPM`, bpmXv, PAD + HEADER_H * 0.28)
 
   ctx.fillStyle = TEXT_DIM
-  ctx.font = '13px "SF Mono", "Fira Code", monospace'
-  ctx.fillText(`${store.swing}% swing  •  ${swingMs}ms off-beat`, PAD + 14, PAD + 66)
+  ctx.font = '10px "SF Mono", "Fira Code", monospace'
+  ctx.fillText(`${store.swing}% swing  •  ${swingMs}ms off-beat`, PAD + 10, PAD + HEADER_H * 0.72)
 
   ctx.fillStyle = BORDER
   ctx.fillRect(PAD, PAD + HEADER_H, GRID_W, 1)
@@ -321,7 +305,7 @@ export function renderPatternCanvasVertical(store) {
       // Active dot
       const step = track.steps[si]
       if (step && step.active) {
-        const size  = 10 + step.vel * 16
+        const size  = 6 + step.vel * 14
         const alpha = track.muted ? 0.2 : (0.5 + step.vel * 0.5)
         ctx.globalAlpha = alpha
         ctx.fillStyle = track.color
@@ -332,21 +316,6 @@ export function renderPatternCanvasVertical(store) {
       }
     })
   }
-
-  // ── Footer ──
-  const footerY = gridY + GRID_H
-  ctx.fillStyle = ACCENT
-  ctx.fillRect(PAD, footerY, GRID_W, FOOTER_H)
-  ctx.fillStyle = '#ffffff'
-  ctx.font = 'bold 14px "SF Mono", "Fira Code", monospace'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText('moahbeatlab.github.io/beat-lab', PAD + GRID_W / 2, footerY + FOOTER_H / 2)
-
-  // Outer border
-  ctx.strokeStyle = BORDER
-  ctx.lineWidth = 1
-  ctx.strokeRect(PAD + 0.5, PAD + 0.5, GRID_W - 1, H - PAD * 2 - 1)
 
   return canvas
 }
