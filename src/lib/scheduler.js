@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────
 //  SCHEDULER (lookahead clock)
 // ─────────────────────────────────────────────
-import { getAudioCtx } from './audio.js'
+import { getAudioCtx, unlockAudio } from './audio.js'
 import { synthDrum } from './audio.js'
 import { triggerSmplr } from './smplr.js'
 import { BUFFER_KITS, triggerBuffer } from './buffer-kits.js'
@@ -88,6 +88,7 @@ function runScheduler() {
 }
 
 export function startPlayback() {
+  unlockAudio() // ensure iOS context is unlocked on the PLAY gesture itself
   const ctx = getAudioCtx()
   if (ctx.state === 'suspended') ctx.resume()
   currentBeatStep = 0

@@ -19,9 +19,18 @@ export function setMasterVolume(v) {
   if (masterGain) masterGain.gain.value = v
 }
 
-// Call on first user gesture to unblock iOS Web Audio
+// Call on first user gesture to unblock iOS Web Audio.
+// iOS Safari requires: create context + resume + play a silent buffer,
+// all within the same synchronous gesture handler.
 export function unlockAudio() {
   const ctx = getAudioCtx()
+  // Play a silent one-sample buffer — this is the iOS unlock trick
+  const buf = ctx.createBuffer(1, 1, ctx.sampleRate)
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  src.connect(ctx.destination)
+  src.start(0)
+  // Resume in case it's suspended (Chrome/Android also needs this)
   if (ctx.state === 'suspended') ctx.resume()
 }
 
